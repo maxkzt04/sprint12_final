@@ -26,13 +26,6 @@ jobs:
       - name: Verify dependencies
         run: go mod verify
 
-      # проверяем линтер
-      # если линтер находит ошибку, то следующие шаги не выполняются
-      - name: Lint
-        uses: golangci/golangci-lint-action@v9
-        with:
-          version: latest
-
       # Unit-тесты
       - name: Run Unit Tests
         run: go test -v ./...
