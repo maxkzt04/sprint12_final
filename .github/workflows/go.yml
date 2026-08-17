@@ -11,35 +11,32 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # 1. Получаем исходный код
+      # получаем исходный код
       - name: Checkout
         uses: actions/checkout@v4
 
-      # 2. Устанавливаем Go
+      # устанавливаем Go
       - name: Set up Go
         uses: actions/setup-go@v7
         with:
           go-version: '1.26'
           cache: true
 
-      # 3. Проверяем зависимости
+      # проверяем зависимости
       - name: Verify dependencies
         run: go mod verify
 
-      # 4. Линтер
-      # Если линтер находит ошибку — следующие шаги не выполняются
+      # проверяем линтер
+      # если линтер находит ошибку, то следующие шаги не выполняются
       - name: Lint
         uses: golangci/golangci-lint-action@v9
         with:
           version: latest
 
-      # 5. Unit-тесты
+      # Unit-тесты
       - name: Run Unit Tests
-        #run: go test -v ./pkg/... ./internal/...
         run: go test -v ./...
 
-      # 6. Сборка приложения
-      # Выполняется только если lint и tests прошли успешно
+      # Сборка приложения
       - name: Build
-        #run: go build -v ./cmd/myapp
         run: go build -v ./...
